@@ -1,0 +1,32 @@
+{
+  "Login": {
+    "title": "TRUE EAST MINING PORTAL",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign In",
+    "forgotPassword": "Forgot password?",
+    "loading": "Authenticating...",
+    "error": "Invalid email or password"
+  },
+  "Chat": {
+    "newSession": "NEW SESSION",
+    "search": "Search conversations...",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "last7Days": "Last 7 days",
+    "older": "Older",
+    "comingSoon": "COMING SOON",
+    "knowledge": "Knowledge / Documents",
+    "settings": "Settings",
+    "signOut": "Sign Out",
+    "placeholder": "Type a message...",
+    "model": "mistral-nemo:12b",
+    "rename": "Rename",
+    "delete": "Delete",
+    "copy": "Copy",
+    "copySuccess": "Copied!"
+  },
+  "Common": {
+    "error": "Something went wrong"
+  }
+}

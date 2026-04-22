@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  chat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: true_east_portal
+    restart: always
+    networks:
+      - traefik_network
+      - internal
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=/app/data/app.db
+      - AUTH_SECRET=${AUTH_SECRET}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - NEXT_PUBLIC_DEFAULT_LOCALE=en
+    volumes:
+      - ./data:/app/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.chat.rule=Host(`chat.we-primus.com`)"
+      - "traefik.http.routers.chat.entrypoints=websecure"
+      - "traefik.http.routers.chat.tls.certresolver=main-resolver"
+      - "traefik.http.services.chat.loadbalancer.server.port=3000"
+
+networks:
+  traefik_network:
+    external: true
+    name: frappe_docker_default
+  internal:
+    driver: bridge

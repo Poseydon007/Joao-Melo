@@ -1,0 +1,6 @@
+{
+  "name": "True East Mining Portal",
+  "description": "Internal AI assistant for True East employees, utilizing the Bio-Digital Nexus design system and localized in English and Arabic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Assistant", "Multilingual", "Real-time Messaging"]
+}

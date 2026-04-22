@@ -1,0 +1,32 @@
+{
+  "Login": {
+    "title": "بوابة ترو إيست للتعدين",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "signIn": "تسجيل الدخول",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "loading": "جاري التحقق...",
+    "error": "البريد الإلكتروني أو كلمة المرور غير صالحة"
+  },
+  "Chat": {
+    "newSession": "جلسة جديدة",
+    "search": "بحث في المحادثات...",
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "last7Days": "آخر ٧ أيام",
+    "older": "أقدم",
+    "comingSoon": "قريبًا",
+    "knowledge": "المعرفة / المستندات",
+    "settings": "الإعدادات",
+    "signOut": "تسجيل الخروج",
+    "placeholder": "اكتب رسالة...",
+    "model": "mistral-nemo:12b",
+    "rename": "إعادة تسمية",
+    "delete": "حذف",
+    "copy": "نسخ",
+    "copySuccess": "تم النسخ!"
+  },
+  "Common": {
+    "error": "حدث خطأ ما"
+  }
+}
