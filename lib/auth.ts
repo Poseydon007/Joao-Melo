@@ -7,11 +7,41 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import Credentials from "next-auth/providers/credentials";
 
+const authSecret = process.env.AUTH_SECRET || "dev-secret-only-for-local-demo";
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
+  secret: authSecret,
+  trustHost: true,
+  session: { strategy: "jwt" },
+  cookies: {
+    sessionToken: {
+      options: {
+        httpOnly: true,
+        sameSite: "none",
+        path: "/",
+        secure: true,
+      },
+    },
+    callbackUrl: {
+      options: {
+        sameSite: "none",
+        path: "/",
+        secure: true,
+      },
+    },
+    csrfToken: {
+      options: {
+        sameSite: "none",
+        path: "/",
+        secure: true,
+      },
+    },
+  },
   providers: [
     Credentials({
       async authorize(credentials) {
+        console.log("Authorize attempt for:", credentials?.email);
         const parsedCredentials = z
           .object({ email: z.string().email(), password: z.string().min(6) })
           .safeParse(credentials);
@@ -34,13 +64,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   callbacks: {
     ...authConfig.callbacks,
     jwt({ token, user }) {
-      if (user) {
+      if (user && user.id) {
         token.id = user.id;
       }
       return token;
     },
     session({ session, token }) {
-      if (session.user) {
+      if (session.user && token.id) {
         session.user.id = token.id as string;
       }
       return session;

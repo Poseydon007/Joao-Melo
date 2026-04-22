@@ -12,5 +12,23 @@ if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }
 
-const sqlite = new Database(DB_PATH);
-export const db = drizzle(sqlite, { schema });
+let sqlite: Database.Database | null = null;
+let _db: any = null;
+
+export const getDb = () => {
+  if (!_db) {
+    const dbDir = path.dirname(DB_PATH);
+    if (!fs.existsSync(dbDir)) {
+      fs.mkdirSync(dbDir, { recursive: true });
+    }
+    sqlite = new Database(DB_PATH);
+    _db = drizzle(sqlite, { schema });
+  }
+  return _db;
+};
+
+export const db = new Proxy({} as any, {
+  get(target, prop) {
+    return getDb()[prop];
+  }
+});

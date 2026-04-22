@@ -5,9 +5,11 @@ export default getRequestConfig(async () => {
   let locale = 'en';
   try {
     const cookieStore = await cookies();
-    locale = cookieStore.get('NEXT_LOCALE')?.value || 'en';
+    const cookieLocale = cookieStore.get('NEXT_LOCALE')?.value;
+    if (cookieLocale === 'en' || cookieLocale === 'ar') {
+      locale = cookieLocale;
+    }
   } catch (e) {
-    // Fallback for pre-rendering
     locale = 'en';
   }
 
